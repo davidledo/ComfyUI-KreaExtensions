@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-kreaextensions"
+description = "Krea 2 nodes: per-block weights and LoRA control with step ranges, prompt weighting, conditioning rebalance, prompt-adherence enhancer and image-reference conditioning."
+version = "1.0.0"
+license = { file = "LICENSE" }
+
+[project.urls]
+Repository = "https://github.com/davidledo/ComfyUI-KreaExtensions"
+"Bug Tracker" = "https://github.com/davidledo/ComfyUI-KreaExtensions/issues"
+
+[tool.comfy]
+PublisherId = "davidledo"
+DisplayName = "KreaExtensions"
+Icon = ""

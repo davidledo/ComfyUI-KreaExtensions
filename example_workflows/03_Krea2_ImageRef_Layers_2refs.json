@@ -1,0 +1,887 @@
+{
+  "id": "b619874d-94d1-47cd-b232-a1cb0172b1bb",
+  "revision": 0,
+  "last_node_id": 16,
+  "last_link_id": 15,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -1500,
+        100
+      ],
+      "size": [
+        340,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -1500,
+        230
+      ],
+      "size": [
+        340,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            1,
+            2,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -1500,
+        390
+      ],
+      "size": [
+        340,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "pos": [
+        -1500,
+        500.0701841796898
+      ],
+      "size": [
+        340,
+        220
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Models",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "**Models**\n\n- Diffusion model: your Krea 2 checkpoint (here `krea2_turbo_int8_convrot.safetensors`).\n- Text encoder: Qwen3-VL 4B, loaded with **CLIPLoader type `krea2`**.\n- VAE: the Qwen Image / Wan 2.1 VAE.\n\nPick the files you have if the names differ."
+      ],
+      "widgets_values_named": {
+        "text": "**Models**\n\n- Diffusion model: your Krea 2 checkpoint (here `krea2_turbo_int8_convrot.safetensors`).\n- Text encoder: Qwen3-VL 4B, loaded with **CLIPLoader type `krea2`**.\n- VAE: the Qwen Image / Wan 2.1 VAE.\n\nPick the files you have if the names differ."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -1100,
+        100
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "title": "Positive prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "A cozy painterly illustration of a red fox curled up on a mossy rock in a misty pine forest at dawn, soft golden light, visible brushstrokes, warm and cool colour contrast."
+      ],
+      "widgets_values_named": {
+        "text": "A cozy painterly illustration of a red fox curled up on a mossy rock in a misty pine forest at dawn, soft golden light, visible brushstrokes, warm and cool colour contrast."
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -1100,
+        320
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "title": "Negative prompt",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "blurry, noisy, oversaturated, cropped, watermark, text"
+      ],
+      "widgets_values_named": {
+        "text": "blurry, noisy, oversaturated, cropped, watermark, text"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 7,
+      "type": "LoadImage",
+      "pos": [
+        -620,
+        -560
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Reference A",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 8,
+      "type": "LoadImage",
+      "pos": [
+        -280,
+        -560
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Reference B",
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 9,
+      "type": "Krea2ImageRefLayerArgs",
+      "pos": [
+        -620,
+        -180
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layer",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "title": "Krea Image Ref (Layer Args) A (literal)",
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayerArgs",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        1,
+        0,
+        0,
+        512,
+        true
+      ],
+      "widgets_values_named": {
+        "amplitude": 1,
+        "abstraction": 0,
+        "min_tokens": 0,
+        "resolution": 512,
+        "enabled": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 10,
+      "type": "Krea2ImageRefLayerArgs",
+      "pos": [
+        -280,
+        -180
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layer",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "title": "Krea Image Ref (Layer Args) B (softer, scrambled)",
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayerArgs",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        0.75,
+        0.3,
+        0,
+        512,
+        true
+      ],
+      "widgets_values_named": {
+        "amplitude": 0.75,
+        "abstraction": 0.3,
+        "min_tokens": 0,
+        "resolution": 512,
+        "enabled": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 11,
+      "type": "Krea2ImageRefLayers",
+      "pos": [
+        -442.79705061313166,
+        102.15038781377775
+      ],
+      "size": [
+        400,
+        230
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        },
+        {
+          "name": "layers.layer_0",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": 6
+        },
+        {
+          "name": "layers.layer_1",
+          "shape": 7,
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": 7
+        },
+        {
+          "name": "layers.layer_2",
+          "shape": 7,
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": null
+        },
+        {
+          "name": "layers.layer_3",
+          "shape": 7,
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": null
+        },
+        {
+          "name": "conditioning",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayers",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        -620,
+        380
+      ],
+      "size": [
+        680,
+        300
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "title": "Krea Image Ref (Layers)",
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "**Image references - Layers**\n\nEach **Layer Args** carries one reference: `amplitude` fades it in from a neutral grey frame (0 = none, 1 = as encoded), `abstraction` scrambles its tokens (keeps colour and texture, loses layout), `resolution` sets its token budget (1 token per 32x32 px - keep references equal for a balanced blend).\n\n**Layers** encodes them together as Picture 1, Picture 2 and appends them to the prompt conditioning. Replace `example.png` with your images.\n\nThe optional `prompt` box on Layers is encoded inside the reference sequence, so it is read in light of the images."
+      ],
+      "widgets_values_named": {
+        "text": "**Image references - Layers**\n\nEach **Layer Args** carries one reference: `amplitude` fades it in from a neutral grey frame (0 = none, 1 = as encoded), `abstraction` scrambles its tokens (keeps colour and texture, loses layout), `resolution` sets its token budget (1 token per 32x32 px - keep references equal for a balanced blend).\n\n**Layers** encodes them together as Picture 1, Picture 2 and appends them to the prompt conditioning. Replace `example.png` with your images.\n\nThe optional `prompt` box on Layers is encoded inside the reference sequence, so it is read in light of the images."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "EmptyLatentImage",
+      "pos": [
+        139.13270779498592,
+        453.41763065241065
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1920,
+        1080,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "batch_size": 1
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 14,
+      "type": "KSampler",
+      "pos": [
+        138.26541558997178,
+        104.33673894395686
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 9
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 11
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        907056738851290,
+        "fixed",
+        8,
+        1.0,
+        "res_multistep",
+        "simple",
+        1
+      ],
+      "widgets_values_named": {
+        "seed": 907056738851290,
+        "control_after_generate": "fixed",
+        "steps": 8,
+        "cfg": 1.0,
+        "sampler_name": "res_multistep",
+        "scheduler": "simple",
+        "denoise": 1
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        480,
+        100
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "VAEDecode"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        480,
+        190
+      ],
+      "size": [
+        480,
+        420
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.45.0",
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "KreaExtensions"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "KreaExtensions"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      2,
+      2,
+      0,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      3,
+      7,
+      0,
+      9,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      8,
+      0,
+      10,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      1,
+      0,
+      14,
+      0,
+      "MODEL"
+    ],
+    [
+      10,
+      11,
+      0,
+      14,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      6,
+      0,
+      14,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      12,
+      13,
+      0,
+      14,
+      3,
+      "LATENT"
+    ],
+    [
+      13,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      3,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      5,
+      2,
+      0,
+      11,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      9,
+      0,
+      11,
+      1,
+      "KREA2_IMAGEREF_LAYER"
+    ],
+    [
+      7,
+      10,
+      0,
+      11,
+      2,
+      "KREA2_IMAGEREF_LAYER"
+    ],
+    [
+      8,
+      5,
+      0,
+      11,
+      5,
+      "CONDITIONING"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.9646149645000021,
+      "offset": [
+        1798.303872179201,
+        479.8211037488983
+      ]
+    },
+    "frontendVersion": "1.58.5",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "widget_idx_map": {
+    "14": {
+      "seed": 0,
+      "sampler_name": 4,
+      "scheduler": 5
+    }
+  },
+  "seed_widgets": {
+    "14": 0
+  }
+}

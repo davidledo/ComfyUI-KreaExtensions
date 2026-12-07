@@ -1,0 +1,2113 @@
+{
+  "id": "ab9b5011-7fca-4487-bdc9-0f45a7953dfa",
+  "revision": 0,
+  "last_node_id": 38,
+  "last_link_id": 34,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "pos": [
+        -1700,
+        100
+      ],
+      "size": [
+        340,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "krea2_turbo_int8_convrot.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "krea2_turbo_int8_convrot.safetensors",
+        "weight_dtype": "default"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "pos": [
+        -1700,
+        230
+      ],
+      "size": [
+        340,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            7,
+            12,
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_4b_fp8_scaled.safetensors",
+        "krea2",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+        "type": "krea2",
+        "device": "default"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "pos": [
+        -1700,
+        390
+      ],
+      "size": [
+        340,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 4,
+      "type": "MarkdownNote",
+      "pos": [
+        -1700,
+        480
+      ],
+      "size": [
+        340,
+        220
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Models",
+      "widgets_values": [
+        "**Models**\n\n- Diffusion model: your Krea 2 checkpoint (here `krea2_turbo_int8_convrot.safetensors`).\n- Text encoder: Qwen3-VL 4B, loaded with **CLIPLoader type `krea2`**.\n- VAE: the Qwen Image / Wan 2.1 VAE.\n\nPick the files you have if the names differ."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 5,
+      "type": "Krea2BlockToggle",
+      "pos": [
+        -1300,
+        60
+      ],
+      "size": [
+        270,
+        792
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2BlockToggle",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Character blocks",
+      "widgets_values": [
+        "3,4,5,6,8,17,20,22,23,24,25",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "widgets_values_named": {
+        "disabled_blocks": "3,4,5,6,8,17,20,22,23,24,25"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 6,
+      "type": "Krea2BlockLoraLoader",
+      "pos": [
+        -1300,
+        120
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "link": 2,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2BlockLoraLoader",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Block LoRA (character)",
+      "widgets_values": [
+        "",
+        0.7,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "",
+        "strength_model": 0.7,
+        "start": 0.0,
+        "end": 1.0,
+        "strength_clip": 1.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 7,
+      "type": "Krea2BlockWeights",
+      "pos": [
+        -1300,
+        360
+      ],
+      "size": [
+        300,
+        860
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "links": [
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2BlockWeights",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Style blocks",
+      "widgets_values": [
+        null,
+        null,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "widgets_values_named": {
+        "block_00": 0.0,
+        "block_01": 0.0,
+        "block_02": 0.0,
+        "block_03": 0.0,
+        "block_04": 0.0,
+        "block_05": 0.0,
+        "block_06": 0.0,
+        "block_07": 1.0,
+        "block_08": 0.0,
+        "block_09": 0.0,
+        "block_10": 0.0,
+        "block_11": 0.0,
+        "block_12": 0.0,
+        "block_13": 1.0,
+        "block_14": 0.0,
+        "block_15": 0.0,
+        "block_16": 0.0,
+        "block_17": 0.0,
+        "block_18": 0.0,
+        "block_19": 0.0,
+        "block_20": 0.0,
+        "block_21": 0.0,
+        "block_22": 0.0,
+        "block_23": 0.0,
+        "block_24": 0.0,
+        "block_25": 0.0,
+        "block_26": 0.0,
+        "block_27": 0.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 8,
+      "type": "Krea2BlockLoraLoader",
+      "pos": [
+        -1300,
+        420
+      ],
+      "size": [
+        400,
+        200
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 3
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "link": 4,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2BlockLoraLoader",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Block LoRA (style, steps 25%-100%)",
+      "widgets_values": [
+        "",
+        1.0,
+        0.25,
+        1.0,
+        1.0
+      ],
+      "widgets_values_named": {
+        "lora_name": "",
+        "strength_model": 1.0,
+        "start": 0.25,
+        "end": 1.0,
+        "strength_clip": 1.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 9,
+      "type": "Krea2BlockToggle",
+      "pos": [
+        -1300,
+        680
+      ],
+      "size": [
+        270,
+        792
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 8,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2BlockToggle",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Blocks to skip",
+      "widgets_values": [
+        "",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "widgets_values_named": {
+        "disabled_blocks": ""
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 10,
+      "type": "Krea2ApplyBlockWeights",
+      "pos": [
+        -1300,
+        740
+      ],
+      "size": [
+        300,
+        50
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "blocks",
+          "type": "SELECTEDDITBLOCKS",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ApplyBlockWeights",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 11,
+      "type": "MarkdownNote",
+      "pos": [
+        -860,
+        60
+      ],
+      "size": [
+        380,
+        420
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Block LoRAs",
+      "widgets_values": [
+        "**Block LoRAs**\n\n- **Krea2 Block Toggle** turns blocks on/off (click the rows). **Krea2 Block Weights** sets a value per block. Both feed **Krea2 Block LoRA Loader**: 1 = normal LoRA, 0 = that block's LoRA removed, 0.5 = half.\n- Character LoRAs usually need the identity blocks; style LoRAs often work from only a few blocks (here 7 and 13).\n- **start / end** limit the LoRA to part of the steps. They count steps: with 12 steps, start 0.25 = from step 3. At 0 / 1 the LoRA is merged as usual.\n- The LoRA loaders start bypassed: pick your LoRA files, then select the loaders and press Ctrl+B."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 12,
+      "type": "MarkdownNote",
+      "pos": [
+        -860,
+        680
+      ],
+      "size": [
+        380,
+        130
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Apply Block Weights",
+      "widgets_values": [
+        "**Krea2 Apply Block Weights** (bypassed) scales the model's own blocks: Block Toggle into it skips the blocks you turn off. Useful for probing what each block contributes."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 13,
+      "type": "Power Lora Loader (rgthree)",
+      "pos": [
+        -1300,
+        820
+      ],
+      "size": [
+        360,
+        170
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "dir": 3,
+          "name": "model",
+          "type": "MODEL",
+          "link": 6
+        },
+        {
+          "dir": 3,
+          "name": "clip",
+          "type": "CLIP",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Power Lora Loader (rgthree)",
+        "cnr_id": "rgthree-comfy",
+        "Show Strengths": "Single Strength"
+      },
+      "title": "Power Lora Loader (rgthree) - plain LoRAs",
+      "widgets_values": [
+        {},
+        {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        {},
+        ""
+      ],
+      "color": "#223",
+      "bgcolor": "#335",
+      "widgets_values_named": {
+        "divider": {},
+        "PowerLoraLoaderHeaderWidget": {
+          "type": "PowerLoraLoaderHeaderWidget"
+        },
+        "divider#2": {},
+        "➕ Add Lora": ""
+      }
+    },
+    {
+      "id": 14,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        -420,
+        60
+      ],
+      "size": [
+        420,
+        220
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            11
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "title": "Prompt",
+      "widgets_values": [
+        "A cinematic wide shot of (a lone traveler in a long red coat:1.3) walking along a mountain ridge at golden hour, dramatic clouds, warm rim light, detailed painterly brushwork. (fog:0.6) (text:-1)"
+      ],
+      "widgets_values_named": {
+        "value": "A cinematic wide shot of (a lone traveler in a long red coat:1.3) walking along a mountain ridge at golden hour, dramatic clouds, warm rim light, detailed painterly brushwork. (fog:0.6) (text:-1)"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 15,
+      "type": "Krea2PromptWeightPlus",
+      "pos": [
+        -420,
+        320
+      ],
+      "size": [
+        420,
+        200
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        },
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 10
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 11,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "links": [
+            20
+          ]
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2PromptWeightPlus",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        "",
+        1.0
+      ],
+      "widgets_values_named": {
+        "text": "",
+        "strength": 1.0
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 16,
+      "type": "CLIPTextEncode",
+      "pos": [
+        -420,
+        560
+      ],
+      "size": [
+        420,
+        160
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            26
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "title": "Negative prompt",
+      "widgets_values": [
+        "blurry, noisy, oversaturated, cropped, watermark, deformed hands"
+      ],
+      "widgets_values_named": {
+        "text": "blurry, noisy, oversaturated, cropped, watermark, deformed hands"
+      },
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 17,
+      "type": "MarkdownNote",
+      "pos": [
+        -420,
+        760
+      ],
+      "size": [
+        420,
+        230
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Prompt Weight+",
+      "widgets_values": [
+        "**Krea2 Prompt Weight+**\n\nWrite `(phrase:weight)` in the prompt. Connect its **model** to the sampler and its **conditioning** to positive.\n\n- `(red coat:1.3)` emphasises a phrase.\n- `(fog:0)` mutes it, `(text:-1)` subtracts it.\n- Only the positive prompt is weighted, so any CFG works."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 18,
+      "type": "LoadImage",
+      "pos": [
+        -420,
+        -720
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            13
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "title": "Reference A",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 19,
+      "type": "LoadImage",
+      "pos": [
+        -80,
+        -720
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 4,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "title": "Reference B",
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 20,
+      "type": "Krea2ImageRefLayerArgs",
+      "pos": [
+        -420,
+        -360
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layer",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayerArgs",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Krea Image Ref (Layer Args) A",
+      "widgets_values": [
+        1.0,
+        0.0,
+        0,
+        512,
+        true
+      ],
+      "widgets_values_named": {
+        "amplitude": 1.0,
+        "abstraction": 0.0,
+        "min_tokens": 0,
+        "resolution": 512,
+        "enabled": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 21,
+      "type": "Krea2ImageRefLayerArgs",
+      "pos": [
+        -80,
+        -360
+      ],
+      "size": [
+        300,
+        180
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "layer",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "links": [
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayerArgs",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "title": "Krea Image Ref (Layer Args) B",
+      "widgets_values": [
+        0.75,
+        0.3,
+        0,
+        512,
+        true
+      ],
+      "widgets_values_named": {
+        "amplitude": 0.75,
+        "abstraction": 0.3,
+        "min_tokens": 0,
+        "resolution": 512,
+        "enabled": true
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 22,
+      "type": "Krea2ImageRefLayers",
+      "pos": [
+        80,
+        60
+      ],
+      "size": [
+        400,
+        230
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 17
+        },
+        {
+          "name": "layers.layer_0",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": 15
+        },
+        {
+          "name": "layers.layer_1",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": 16,
+          "shape": 7
+        },
+        {
+          "name": "layers.layer_2",
+          "type": "KREA2_IMAGEREF_LAYER",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 18,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ImageRefLayers",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "prompt": ""
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 23,
+      "type": "MarkdownNote",
+      "pos": [
+        280,
+        -720
+      ],
+      "size": [
+        380,
+        360
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Image references",
+      "widgets_values": [
+        "**Image references - Layers**\n\nEach **Layer Args** carries one reference: `amplitude` fades it in from a neutral grey frame (0 = none, 1 = as encoded), `abstraction` scrambles its tokens (keeps colour and texture, loses layout), `resolution` sets its token budget (1 token per 32x32 px - keep references equal for a balanced blend).\n\n**Layers** encodes them together as Picture 1, Picture 2 and appends them to the prompt conditioning. Replace `example.png` with your images.\n\nThis group is bypassed: select it and press Ctrl+B to use references."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 24,
+      "type": "Krea2ConditioningRebalance",
+      "pos": [
+        80,
+        330
+      ],
+      "size": [
+        400,
+        82
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2ConditioningRebalance",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        0.3,
+        "1.0,1.0,1.0,1.0,1.0,1.0,1.0,2.5,5.0,1.1,4.0,1.0"
+      ],
+      "widgets_values_named": {
+        "multiplier": 0.3,
+        "per_layer_weights": "1.0,1.0,1.0,1.0,1.0,1.0,1.0,2.5,5.0,1.1,4.0,1.0"
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 25,
+      "type": "Krea2TEnhancerAdvanced",
+      "pos": [
+        80,
+        460
+      ],
+      "size": [
+        400,
+        82
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 4,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            22,
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Krea2TEnhancerAdvanced",
+        "cnr_id": "comfyui-kreaextensions"
+      },
+      "widgets_values": [
+        1.0,
+        1.5
+      ],
+      "widgets_values_named": {
+        "strength": 1.0,
+        "text_scale": 1.5
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 26,
+      "type": "MarkdownNote",
+      "pos": [
+        80,
+        600
+      ],
+      "size": [
+        400,
+        220
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Optional tweaks",
+      "widgets_values": [
+        "**Optional tweaks (bypassed - select and press Ctrl+B to enable)**\n\n- **Krea2 Conditioning Rebalance** (nova452): scales each of the 12 Qwen3-VL layers, then by `multiplier`. Start low (0.3).\n- **Krea2T Enhancer Advanced** (capitan01R): prompt-adherence boost. `text_scale` 1.5-2 is a good range; it runs text fusion twice per step."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 27,
+      "type": "EasyCache",
+      "pos": [
+        560,
+        60
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EasyCache"
+      },
+      "widgets_values": [
+        0.2,
+        0.15,
+        0.95,
+        false
+      ],
+      "widgets_values_named": {
+        "reuse_threshold": 0.2,
+        "start_percent": 0.15,
+        "end_percent": 0.95,
+        "verbose": false
+      }
+    },
+    {
+      "id": 28,
+      "type": "CFGGuider",
+      "pos": [
+        560,
+        230
+      ],
+      "size": [
+        300,
+        98
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 24
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 25
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            28
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CFGGuider"
+      },
+      "widgets_values": [
+        1.5
+      ],
+      "widgets_values_named": {
+        "cfg": 1.5
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 29,
+      "type": "ClownSampler_Beta",
+      "pos": [
+        560,
+        370
+      ],
+      "size": [
+        300,
+        194
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "guides",
+          "type": "GUIDES",
+          "link": null,
+          "shape": 7
+        },
+        {
+          "name": "options_group.options0",
+          "type": "OPTIONS",
+          "link": null,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ClownSampler_Beta",
+        "cnr_id": "RES4LYF"
+      },
+      "widgets_values": [
+        0.9,
+        "exponential/res_2s",
+        0,
+        "fixed",
+        true
+      ],
+      "widgets_values_named": {
+        "eta": 0.9,
+        "sampler_name": "exponential/res_2s",
+        "seed": 0,
+        "control_after_generate": "fixed",
+        "bongmath": true
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 30,
+      "type": "LyingSigmaSampler",
+      "pos": [
+        560,
+        600
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 21
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            29
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LyingSigmaSampler",
+        "cnr_id": "comfyui-detail-daemon"
+      },
+      "widgets_values": [
+        0.02,
+        0.1,
+        0.9
+      ],
+      "widgets_values_named": {
+        "dishonesty_factor": 0.02,
+        "start_percent": 0.1,
+        "end_percent": 0.9
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 31,
+      "type": "BasicScheduler",
+      "pos": [
+        560,
+        750
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            30
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicScheduler"
+      },
+      "widgets_values": [
+        "simple",
+        12,
+        1.0
+      ],
+      "widgets_values_named": {
+        "scheduler": "simple",
+        "steps": 12,
+        "denoise": 1.0
+      },
+      "color": "#223",
+      "bgcolor": "#335"
+    },
+    {
+      "id": 32,
+      "type": "EmptyLatentImage",
+      "pos": [
+        560,
+        900
+      ],
+      "size": [
+        300,
+        106
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1920,
+        1080,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1920,
+        "height": 1080,
+        "batch_size": 1
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 33,
+      "type": "RandomNoise",
+      "pos": [
+        900,
+        60
+      ],
+      "size": [
+        300,
+        82
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        907056738851290,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 907056738851290,
+        "control_after_generate": "fixed"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 34,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        900,
+        190
+      ],
+      "size": [
+        300,
+        330
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 27
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 28
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 29
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 30
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            32
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 35,
+      "type": "VAEDecode",
+      "pos": [
+        900,
+        560
+      ],
+      "size": [
+        210,
+        46
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 32
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 33
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 36,
+      "type": "SaveImage",
+      "pos": [
+        1240,
+        60
+      ],
+      "size": [
+        480,
+        440
+      ],
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 34
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "KreaExtensions"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "KreaExtensions"
+      }
+    },
+    {
+      "id": 37,
+      "type": "MarkdownNote",
+      "pos": [
+        1240,
+        540
+      ],
+      "size": [
+        480,
+        260
+      ],
+      "flags": {},
+      "order": 36,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Third-party packs",
+      "widgets_values": [
+        "**Other packs used in this workflow**\n\n- **Power Lora Loader** - [rgthree-comfy](https://github.com/rgthree/rgthree-comfy)\n- **ClownSampler_Beta** (res_2s) - [RES4LYF by ClownsharkBatwing](https://github.com/ClownsharkBatwing/RES4LYF)\n- **Lying Sigma Sampler** - [ComfyUI-Detail-Daemon](https://github.com/Jonseed/ComfyUI-Detail-Daemon)\n\nInstall them with ComfyUI-Manager or from the links. The core-only version of this workflow is `05_Krea2_KreaExtensions_Core.json`."
+      ],
+      "color": "#323",
+      "bgcolor": "#535"
+    },
+    {
+      "id": 38,
+      "type": "MarkdownNote",
+      "pos": [
+        560,
+        1050
+      ],
+      "size": [
+        300,
+        200
+      ],
+      "flags": {},
+      "order": 37,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "title": "Sampling",
+      "widgets_values": [
+        "**Sampling**\n\nCFG 1.5, 12 steps on Krea 2 Turbo. EasyCache skips near-identical steps; bypass it for maximum quality. The sampler is RES4LYF's res_2s with Detail Daemon's Lying Sigma Sampler for extra detail."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      6,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      5,
+      0,
+      6,
+      2,
+      "SELECTEDDITBLOCKS"
+    ],
+    [
+      3,
+      6,
+      0,
+      8,
+      0,
+      "MODEL"
+    ],
+    [
+      4,
+      7,
+      0,
+      8,
+      2,
+      "SELECTEDDITBLOCKS"
+    ],
+    [
+      5,
+      9,
+      0,
+      10,
+      1,
+      "SELECTEDDITBLOCKS"
+    ],
+    [
+      6,
+      8,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      7,
+      2,
+      0,
+      13,
+      1,
+      "CLIP"
+    ],
+    [
+      8,
+      13,
+      0,
+      10,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      13,
+      1,
+      15,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      10,
+      0,
+      15,
+      1,
+      "MODEL"
+    ],
+    [
+      11,
+      14,
+      0,
+      15,
+      2,
+      "STRING"
+    ],
+    [
+      12,
+      2,
+      0,
+      16,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      18,
+      0,
+      20,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      19,
+      0,
+      21,
+      0,
+      "IMAGE"
+    ],
+    [
+      15,
+      20,
+      0,
+      22,
+      1,
+      "KREA2_IMAGEREF_LAYER"
+    ],
+    [
+      16,
+      21,
+      0,
+      22,
+      2,
+      "KREA2_IMAGEREF_LAYER"
+    ],
+    [
+      17,
+      2,
+      0,
+      22,
+      0,
+      "CLIP"
+    ],
+    [
+      18,
+      15,
+      1,
+      22,
+      4,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      22,
+      0,
+      24,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      20,
+      15,
+      0,
+      25,
+      0,
+      "MODEL"
+    ],
+    [
+      21,
+      29,
+      0,
+      30,
+      0,
+      "SAMPLER"
+    ],
+    [
+      22,
+      25,
+      0,
+      27,
+      0,
+      "MODEL"
+    ],
+    [
+      23,
+      25,
+      0,
+      31,
+      0,
+      "MODEL"
+    ],
+    [
+      24,
+      27,
+      0,
+      28,
+      0,
+      "MODEL"
+    ],
+    [
+      25,
+      24,
+      0,
+      28,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      26,
+      16,
+      0,
+      28,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      27,
+      33,
+      0,
+      34,
+      0,
+      "NOISE"
+    ],
+    [
+      28,
+      28,
+      0,
+      34,
+      1,
+      "GUIDER"
+    ],
+    [
+      29,
+      30,
+      0,
+      34,
+      2,
+      "SAMPLER"
+    ],
+    [
+      30,
+      31,
+      0,
+      34,
+      3,
+      "SIGMAS"
+    ],
+    [
+      31,
+      32,
+      0,
+      34,
+      4,
+      "LATENT"
+    ],
+    [
+      32,
+      34,
+      0,
+      35,
+      0,
+      "LATENT"
+    ],
+    [
+      33,
+      3,
+      0,
+      35,
+      1,
+      "VAE"
+    ],
+    [
+      34,
+      35,
+      0,
+      36,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Model & block LoRAs",
+      "bounding": [
+        -1730,
+        -10,
+        1290,
+        1080
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Prompt",
+      "bounding": [
+        -440,
+        -10,
+        460,
+        1020
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Image references",
+      "bounding": [
+        -440,
+        -800,
+        1140,
+        760
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 4,
+      "title": "Prompt tweaking",
+      "bounding": [
+        60,
+        -10,
+        440,
+        860
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    },
+    {
+      "id": 5,
+      "title": "Sampling",
+      "bounding": [
+        540,
+        -10,
+        1180,
+        1060
+      ],
+      "color": "#3f789e",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.45,
+      "offset": [
+        1800,
+        900
+      ]
+    }
+  },
+  "version": 0.4
+}
